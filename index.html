@@ -3,850 +3,670 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080817">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GOTHAM X — Crypto Intelligence</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 
 <style>
 :root{
- --bg:#080817;
- --panel:#111329;
- --panel2:#191d3b;
- --text:#f4f4ff;
- --muted:#969bb9;
- --line:rgba(146,125,255,.2);
- --purple:#9b5cff;
- --cyan:#00e5ff;
- --pink:#ff3da8;
- --gold:#ffd166;
- --green:#00e6a0;
- --red:#ff5576;
+ --bg:#070910;--panel:rgba(13,18,31,.82);--panel2:#101729;
+ --text:#edf4ff;--muted:#8492aa;--line:rgba(142,164,205,.14);
+ --cyan:#00e5ff;--purple:#8b5cf6;--pink:#ff3cac;
+ --green:#00e59b;--red:#ff5577;--gold:#f9c74f;
+ --shadow:0 20px 70px rgba(0,0,0,.38);
 }
 body.light{
- --bg:#eff0ff;
- --panel:#fff;
- --panel2:#e8eaff;
- --text:#15152e;
- --muted:#727590;
- --line:rgba(111,74,210,.18);
- --purple:#793ee9;
- --cyan:#008eae;
- --pink:#db268c;
- --gold:#a87900;
- --green:#009b6b;
- --red:#dc3658;
+ --bg:#e9eef7;--panel:rgba(255,255,255,.86);--panel2:#fff;
+ --text:#101a2c;--muted:#66748c;--line:rgba(30,50,80,.13);
+ --shadow:0 20px 60px rgba(45,60,90,.13);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'Space Grotesk',sans-serif;
- overflow-x:hidden;transition:background .3s,color .3s;
+ background:var(--bg);color:var(--text);
+ font-family:'Space Grotesk',sans-serif;min-height:100vh;
+ overflow-x:hidden;transition:background .4s,color .4s;
 }
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-
-.background{
- position:fixed;inset:0;z-index:0;pointer-events:none;
- overflow:hidden;
+#scene{position:fixed;inset:0;z-index:-5;overflow:hidden;pointer-events:none}
+.city{
+ position:absolute;inset:0;
  background:
- radial-gradient(ellipse at 15% 15%,rgba(115,55,210,.2),transparent 42%),
- radial-gradient(ellipse at 85% 30%,rgba(0,195,255,.12),transparent 42%),
- linear-gradient(150deg,#070817,#10132b 60%,#080b18);
+ linear-gradient(180deg,rgba(4,7,17,.18),rgba(4,7,17,.8)),
+ radial-gradient(ellipse at 75% 28%,rgba(99,50,180,.23),transparent 38%),
+ radial-gradient(ellipse at 20% 50%,rgba(0,170,220,.12),transparent 35%),
+ linear-gradient(180deg,#11172a 0%,#090d19 60%,#05070d 100%);
 }
-body.light .background{
- background:linear-gradient(140deg,#dfe7ff,#f4eaff);
+body.light .city{opacity:.12}
+.moon{
+ position:absolute;width:190px;height:190px;border-radius:50%;
+ right:13%;top:8%;
+ background:radial-gradient(circle at 40% 40%,#fff,#b8c9ff 45%,rgba(130,150,255,.1) 72%);
+ opacity:.2;filter:blur(1px);box-shadow:0 0 90px rgba(120,150,255,.35);
+ animation:moonPulse 8s ease-in-out infinite alternate;
 }
+@keyframes moonPulse{to{opacity:.32;transform:scale(1.05)}}
 .skyline{
- position:absolute;bottom:0;width:100%;height:43%;
- background:linear-gradient(transparent,#050711);
-}
-.buildings{
- position:absolute;bottom:0;width:100%;height:100%;
+ position:absolute;bottom:0;width:100%;height:34%;
  background:
- repeating-linear-gradient(90deg,transparent 0 20px,#070b16 20px 55px,transparent 55px 85px);
- clip-path:polygon(0 40%,5% 40%,5% 25%,11% 25%,11% 45%,
- 16% 45%,16% 10%,22% 10%,22% 43%,28% 43%,28% 22%,
- 35% 22%,35% 45%,41% 45%,41% 5%,47% 5%,47% 45%,
- 54% 45%,54% 18%,60% 18%,60% 45%,67% 45%,67% 12%,
- 73% 12%,73% 43%,80% 43%,80% 22%,87% 22%,87% 43%,
- 93% 43%,93% 15%,100% 15%,100% 100%,0 100%);
+ linear-gradient(90deg,transparent 0 2%,#080c17 2% 5%,transparent 5% 7%,#0b1020 7% 12%,transparent 12% 14%,#080c17 14% 19%,transparent 19% 22%,#0a1020 22% 29%,transparent 29% 31%,#080c17 31% 38%,transparent 38% 41%,#0b1020 41% 47%,transparent 47% 50%,#080c17 50% 57%,transparent 57% 60%,#0b1020 60% 67%,transparent 67% 70%,#080c17 70% 78%,transparent 78% 81%,#0a1020 81% 88%,transparent 88% 91%,#080c17 91% 97%,transparent 97%);
+ clip-path:polygon(0 30%,5% 30%,5% 10%,9% 10%,9% 42%,14% 42%,14% 0,19% 0,19% 34%,24% 34%,24% 15%,29% 15%,29% 43%,34% 43%,34% 5%,39% 5%,39% 35%,45% 35%,45% 18%,50% 18%,50% 40%,56% 40%,56% 0,61% 0,61% 30%,67% 30%,67% 12%,72% 12%,72% 44%,78% 44%,78% 8%,84% 8%,84% 34%,90% 34%,90% 16%,95% 16%,95% 40%,100% 40%,100% 100%,0 100%);
+ opacity:.8;
 }
-.city-glow{
- position:absolute;bottom:0;width:100%;height:35%;
- background:linear-gradient(0deg,rgba(82,48,170,.14),transparent);
+.rain{position:absolute;inset:-100px;opacity:.34}
+.rain span{
+ position:absolute;width:1px;height:85px;
+ background:linear-gradient(transparent,rgba(125,190,255,.6),transparent);
+ animation:rainfall linear infinite;
 }
+@keyframes rainfall{to{transform:translate3d(-90px,110vh,0)}}
 .lightning{
- position:absolute;inset:0;background:#fff;opacity:0;
- animation:lightning 12s infinite;
+ position:absolute;inset:0;background:#d8e7ff;opacity:0;
+ animation:lightning 13s infinite;
 }
 @keyframes lightning{
- 0%,42%,45%,48%,100%{opacity:0}
- 43%{opacity:.13}
- 44%{opacity:.025}
- 46%{opacity:.08}
+ 0%,92%,94%,96%,100%{opacity:0}
+ 93%{opacity:.12}95%{opacity:.04}
 }
-.batman{
- position:absolute;bottom:28%;left:73%;
- width:95px;height:145px;
- opacity:.9;filter:drop-shadow(0 0 15px rgba(0,0,0,.7));
- animation:hero 5s ease-in-out infinite;
+.particles{position:absolute;inset:0}
+.particles i{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:var(--cyan);opacity:.5;box-shadow:0 0 12px var(--cyan);
+ animation:floatUp linear infinite;
 }
-@keyframes hero{50%{transform:translateY(-5px)}}
-.bat-head{
- position:absolute;top:0;left:37px;
- width:23px;height:27px;background:#02040a;
- border-radius:45% 45% 25% 25%;
+@keyframes floatUp{to{transform:translateY(-110vh) translateX(35px);opacity:0}}
+/* BAT SIGNAL */
+.signal{
+ position:absolute;top:3%;left:50%;transform:translateX(-50%);
+ width:360px;height:180px;opacity:.065;
+ background:radial-gradient(ellipse at center,rgba(170,195,255,.9),transparent 68%);
+ filter:blur(9px);animation:signal 7s ease-in-out infinite alternate;
 }
-.bat-head:before,.bat-head:after{
- content:"";position:absolute;top:-13px;
- border-left:6px solid transparent;
- border-right:6px solid transparent;
- border-bottom:19px solid #02040a;
+.signal:after{
+ content:"";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+ width:180px;height:75px;background:#dce9ff;
+ clip-path:polygon(0 35%,18% 18%,32% 32%,39% 0,50% 18%,61% 0,68% 32%,82% 18%,100% 35%,88% 100%,50% 78%,12% 100%);
 }
-.bat-head:before{left:0;transform:rotate(-14deg)}
-.bat-head:after{right:0;transform:rotate(14deg)}
-.bat-body{
- position:absolute;top:24px;left:24px;
- width:48px;height:57px;background:#02040a;
- clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
-}
-.bat-cape{
- position:absolute;top:44px;left:-5px;
- width:105px;height:100px;background:#02040a;
- clip-path:polygon(28% 0,72% 0,100% 100%,80% 87%,
- 65% 100%,50% 86%,35% 100%,20% 87%,0 100%);
-}
-#rain{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:1;pointer-events:none;opacity:.4;
-}
+@keyframes signal{to{opacity:.12;transform:translateX(-50%) scale(1.2)}}
+
+.wrap{width:min(1440px,94%);margin:auto;position:relative}
 header{
- position:sticky;top:0;z-index:10;
- display:flex;align-items:center;justify-content:space-between;
- padding:17px 5%;
- background:rgba(8,8,23,.85);
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--line);
+ height:82px;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);position:relative;z-index:5;
+ backdrop-filter:blur(14px);
 }
-body.light header{background:rgba(255,255,255,.88)}
+.brand{display:flex;align-items:center;gap:12px}
 .logo{
- font-family:Orbitron,sans-serif;font-size:24px;
- font-weight:900;letter-spacing:3px;
- background:linear-gradient(90deg,#fff,#ae70ff,#00e5ff);
- -webkit-background-clip:text;background-clip:text;color:transparent;
+ width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--purple),var(--cyan));
+ color:#050914;font:900 22px Orbitron;box-shadow:0 0 25px rgba(0,229,255,.24);
+ transform:skew(-5deg);animation:logoGlow 3s infinite alternate;
 }
-.logo span{
- background:linear-gradient(90deg,#00e5ff,#ff3da8);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-nav{display:flex;gap:26px}
-nav a{
- color:var(--muted);font-size:12px;font-weight:700;
- letter-spacing:1px;transition:.2s;
-}
-nav a:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+@keyframes logoGlow{to{box-shadow:0 0 32px rgba(139,92,246,.55)}}
+.brand h1{font:800 20px Orbitron;letter-spacing:2px}
+.brand h1 span{color:var(--cyan)}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:3px}
 .header-right{display:flex;align-items:center;gap:12px}
-.connection{font-size:10px;color:var(--green);font-weight:700}
-.theme-btn{
- padding:10px 13px;border-radius:9px;
- color:var(--text);background:var(--panel);
- border:1px solid var(--line);
+.live-pill,.soft-btn{
+ border:1px solid var(--line);border-radius:30px;padding:9px 14px;
+ background:var(--panel);color:var(--text);font-size:11px;
 }
-main{
- position:relative;z-index:2;
- max-width:1450px;margin:auto;padding:25px 5% 70px;
-}
+.live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green);animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.35}}
+.soft-btn{transition:.25s}
+.soft-btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
 .hero{
- min-height:340px;display:flex;align-items:center;
- position:relative;
+ padding:52px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;
+ gap:25px;align-items:center;animation:fadeUp .8s both;
 }
-.hero-content{max-width:680px}
-.eyebrow{
- font-family:Orbitron,sans-serif;font-size:10px;
- letter-spacing:5px;color:var(--cyan);
- text-shadow:0 0 14px var(--cyan);
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--cyan);font:600 10px Orbitron;letter-spacing:3px;margin-bottom:17px}
+.hero h2{
+ font:800 clamp(32px,5vw,65px)/1.08 Orbitron;letter-spacing:-2px;
+ max-width:760px;
 }
-h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(39px,6vw,76px);
- line-height:1.05;letter-spacing:-3px;
- margin:18px 0;
-}
-h1 span{
- background:linear-gradient(90deg,#a65bff,#00e5ff,#ff3da8,#ffd166);
- background-size:300% auto;
+.gradient-text{
+ background:linear-gradient(90deg,var(--cyan),#a78bfa 50%,var(--pink));
  -webkit-background-clip:text;background-clip:text;color:transparent;
- animation:gradient 7s linear infinite;
+ background-size:200% auto;animation:gradientMove 5s linear infinite;
 }
-@keyframes gradient{to{background-position:300% center}}
-.hero p{
- color:#b7bed5;line-height:1.8;
- max-width:510px;font-size:14px;
-}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.primary-btn,.secondary-btn{
- padding:12px 18px;border-radius:9px;
- font-weight:700;font-size:12px;
-}
+@keyframes gradientMove{to{background-position:200% center}}
+.hero p{color:var(--muted);max-width:570px;line-height:1.7;font-size:14px;margin-top:18px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
 .primary-btn{
- background:linear-gradient(110deg,#914cff,#00bfe5);
- color:white;border:0;
- box-shadow:0 0 22px rgba(145,76,255,.25);
+ border:0;border-radius:9px;padding:13px 20px;color:#07101a;font-weight:800;
+ background:linear-gradient(100deg,var(--cyan),#8b9cff);
+ box-shadow:0 8px 28px rgba(0,229,255,.18);transition:.25s;
 }
-.secondary-btn{
- background:rgba(255,255,255,.05);
- border:1px solid var(--line);color:var(--text);
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,229,255,.32)}
+.secondary-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:13px 20px;transition:.25s}
+.secondary-btn:hover{border-color:var(--purple);transform:translateY(-3px)}
+.hero-visual{height:245px;position:relative;display:grid;place-items:center}
+.orbit{
+ width:220px;height:220px;border-radius:50%;border:1px solid rgba(0,229,255,.23);
+ position:absolute;animation:spin 22s linear infinite;
+ box-shadow:0 0 55px rgba(0,229,255,.06),inset 0 0 55px rgba(139,92,246,.06);
 }
-.primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px)}
-.section-title{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap;
- margin:27px 0 15px;
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(139,92,246,.25)}
+.orbit:before{inset:20px}.orbit:after{inset:42px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bat-emblem{
+ width:130px;height:65px;background:linear-gradient(120deg,#9ba8c8,var(--cyan));
+ clip-path:polygon(0 35%,18% 17%,32% 31%,39% 0,50% 18%,61% 0,68% 31%,82% 17%,100% 35%,88% 100%,50% 78%,12% 100%);
+ filter:drop-shadow(0 0 20px var(--cyan));animation:batFloat 4s ease-in-out infinite;
 }
-.section-title h2{
- font-family:Orbitron,sans-serif;font-size:13px;
- letter-spacing:2px;margin:0;
+@keyframes batFloat{50%{transform:translateY(-12px) scale(1.04);filter:drop-shadow(0 0 30px var(--purple))}}
+.orbit-label{position:absolute;bottom:0;color:var(--muted);font:10px Orbitron;letter-spacing:3px}
+.ticker{
+ overflow:hidden;border-block:1px solid var(--line);background:rgba(10,15,28,.75);
+ backdrop-filter:blur(12px);padding:12px 0;margin:8px 0 25px;
 }
-.muted{color:var(--muted);font-size:11px}
-.card{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:15px;padding:19px;
- backdrop-filter:blur(15px);
- box-shadow:0 12px 35px rgba(0,0,0,.14);
- transition:.25s;
+.ticker-track{display:flex;width:max-content;animation:tickerMove 42s linear infinite;gap:34px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.ticker-item{font:600 11px Orbitron;white-space:nowrap;color:var(--muted)}
+.ticker-item b{color:var(--text);margin-right:8px}
+.up{color:var(--green)!important}.down{color:var(--red)!important}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 15px}
+.section-head h3{font:700 17px Orbitron;letter-spacing:1px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card,.panel{
+ background:var(--panel);border:1px solid var(--line);border-radius:15px;
+ backdrop-filter:blur(16px);box-shadow:var(--shadow);position:relative;overflow:hidden;
 }
-.card:hover{
- border-color:rgba(0,229,255,.38);
- box-shadow:0 12px 35px rgba(120,70,255,.1);
+.card{padding:19px;transition:transform .3s,border-color .3s}
+.card:before,.panel:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(125deg,rgba(0,229,255,.055),transparent 35%,rgba(139,92,246,.045));
 }
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
+.card:hover{transform:translateY(-5px);border-color:rgba(0,229,255,.4)}
+.card-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.card-value{font:700 25px Orbitron;margin-top:13px;letter-spacing:-1px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:var(--muted)}
+.mini-line{height:3px;background:var(--line);border-radius:10px;margin-top:15px;overflow:hidden}
+.mini-line i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:10px;animation:linePulse 3s infinite alternate}
+@keyframes linePulse{to{width:92%;filter:brightness(1.4)}}
+.dashboard{display:grid;grid-template-columns:1.55fr .85fr;gap:16px;margin-top:16px}
+.panel{padding:20px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.panel-title h3{font:700 13px Orbitron;letter-spacing:1px}
+.panel-title span{font-size:10px;color:var(--muted)}
+.chart-tools{display:flex;gap:5px;flex-wrap:wrap}
+.chart-tools button,.filter-btn{
+ border:1px solid var(--line);background:transparent;color:var(--muted);
+ padding:7px 10px;border-radius:7px;font-size:10px;transition:.2s;
 }
-.stat-label{
- font-family:Orbitron,sans-serif;font-size:9px;
- letter-spacing:1px;color:var(--cyan);
+.chart-tools button.active,.chart-tools button:hover,.filter-btn.active,.filter-btn:hover{
+ background:rgba(0,229,255,.12);color:var(--cyan);border-color:rgba(0,229,255,.4);
 }
-.stat-value{
- font-family:Orbitron,sans-serif;font-size:22px;
- font-weight:800;margin-top:13px;
+#chart{height:340px;width:100%;position:relative}
+.chart-placeholder{height:100%;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.side-stack{display:grid;gap:16px;align-content:start}
+.coin-highlight{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.coin-highlight:last-child{border:0}
+.coin-left{display:flex;align-items:center;gap:10px}
+.coin-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-weight:700;font-size:12px;border:1px solid var(--line)}
+.coin-name{font-weight:700;font-size:12px}
+.coin-symbol{font-size:10px;color:var(--muted);margin-top:3px}
+.coin-right{text-align:right;font-size:12px;font-weight:700}
+.coin-right small{display:block;font-size:10px;margin-top:4px}
+.market-panel{margin-top:17px;padding:20px}
+.market-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.searchbox{position:relative;flex:1;min-width:190px;max-width:320px}
+.searchbox input{
+ width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+ padding:11px 13px 11px 35px;color:var(--text);outline:none;font-size:12px;
 }
-.stat-note{color:var(--muted);font-size:10px;margin-top:8px}
-.market-layout{
- display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);
- gap:15px;
-}
-.chart-card{min-width:0}
-.chart-head{
- display:flex;justify-content:space-between;
- align-items:flex-start;gap:15px;flex-wrap:wrap;
-}
-.coin-name{font-family:Orbitron,sans-serif;font-size:16px}
-.coin-price{
- font-family:Orbitron,sans-serif;font-size:25px;
- margin:13px 0 6px;color:var(--cyan);
-}
-.change{font-size:11px}
-.timeframes{display:flex;gap:5px;flex-wrap:wrap}
-.time-btn{
- background:var(--panel2);border:1px solid var(--line);
- color:var(--muted);padding:8px 10px;
- border-radius:7px;font-size:10px;
-}
-.time-btn.active{
- background:linear-gradient(110deg,#914cff,#00bfe5);
- border-color:transparent;color:white;
-}
-#chart{height:325px;width:100%;margin-top:18px}
-.market-side{display:flex;flex-direction:column;gap:13px}
-.side-row{
- display:flex;justify-content:space-between;gap:10px;
- padding:13px 0;border-bottom:1px solid var(--line);
- font-size:11px;
-}
-.side-row:last-child{border:0}
-.value{font-weight:700}
-.searchbar{
- width:min(100%,350px);padding:12px;
- background:var(--panel2);border:1px solid var(--line);
- border-radius:9px;color:var(--text);outline:none;
-}
-.searchbar:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.12)}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter-btn{
- padding:9px 12px;border-radius:7px;
- background:var(--panel2);border:1px solid var(--line);
- color:var(--muted);font-size:9px;font-weight:700;
-}
-.filter-btn.active{
- background:linear-gradient(100deg,#914cff,#d946ef);
- color:white;border-color:transparent;
-}
+.searchbox input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.08)}
+.searchbox:before{content:"⌕";position:absolute;left:13px;top:7px;font-size:20px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th{
- text-align:right;padding:15px 11px;
- color:var(--cyan);font-family:Orbitron,sans-serif;
- font-size:9px;letter-spacing:.6px;
- border-bottom:1px solid var(--line);
+table{width:100%;border-collapse:collapse;min-width:700px}
+th{text-align:left;color:var(--muted);font:600 9px Orbitron;letter-spacing:1px;padding:13px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}
+tbody tr{transition:background .2s;animation:rowIn .35s both}
+tbody tr:hover{background:rgba(0,229,255,.045)}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.asset{display:flex;align-items:center;gap:10px;font-weight:700}
+.asset .coin-icon{width:31px;height:31px}
+.asset small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:3px}
+.star{background:none;border:0;color:#65718a;font-size:17px;margin-right:5px}
+.star.active{color:var(--gold)}
+.change{font-weight:700}
+.table-price{font-weight:700;font-variant-numeric:tabular-nums}
+.loading{text-align:center;padding:35px;color:var(--muted)}
+.status{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+footer{padding:35px 0 45px;text-align:center;color:var(--muted);font-size:10px;line-height:1.8}
+footer strong{font:700 12px Orbitron;color:var(--text);letter-spacing:2px}
+.toast{
+ position:fixed;bottom:22px;right:22px;background:var(--panel2);
+ border:1px solid var(--line);padding:12px 17px;border-radius:9px;
+ color:var(--text);font-size:12px;box-shadow:var(--shadow);
+ transform:translateY(20px);opacity:0;transition:.3s;z-index:20;pointer-events:none;
 }
-td{
- text-align:right;padding:14px 11px;
- font-size:11px;border-bottom:1px solid var(--line);
- white-space:nowrap;
+.toast.show{transform:none;opacity:1}
+@media(max-width:950px){
+ .hero{grid-template-columns:1fr}.hero-visual{display:none}
+ .dashboard{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}
 }
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-tbody tr{cursor:pointer;transition:.2s}
-tbody tr:hover{background:rgba(139,92,246,.12)}
-.coin-cell{display:flex;align-items:center;gap:10px}
-.coin-icon{
- width:31px;height:31px;border-radius:50%;
- display:grid;place-items:center;color:white;font-weight:800;
- background:linear-gradient(130deg,#914cff,#00bfe5);
-}
-.coin-symbol{font-weight:800}
-.coin-full{font-size:10px;color:var(--muted);margin-top:3px}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.star{font-size:18px;color:var(--muted);cursor:pointer}
-.star.saved{color:var(--gold)}
-.loader{text-align:center;padding:30px;color:var(--muted)}
-footer{
- position:relative;z-index:2;text-align:center;
- padding:28px;border-top:1px solid var(--line);
- color:var(--muted);font-family:Orbitron,sans-serif;
- font-size:9px;letter-spacing:2px;
-}
-@media(max-width:850px){
- nav{display:none}
- .stats{grid-template-columns:repeat(2,1fr)}
- .market-layout{grid-template-columns:1fr}
- .batman{left:72%;transform:scale(.7);transform-origin:bottom}
-}
-@media(max-width:500px){
- header{padding:14px 4%}
- main{padding:20px 4% 55px}
- .logo{font-size:19px}
- .hero{min-height:300px}
- .hero p{max-width:80%;font-size:12px}
- h1{font-size:42px}
- .stats{gap:8px}
- .card{padding:13px}
- .stat-value{font-size:17px}
- #chart{height:270px}
+@media(max-width:560px){
+ .wrap{width:92%}header{height:70px}.brand h1{font-size:16px}
+ .live-pill{display:none}.hero{padding-top:38px}.hero h2{font-size:36px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .card{padding:14px}.card-value{font-size:19px}
+ .panel,.market-panel{padding:14px}
+ .section-head h3{font-size:14px}
+ #chart{height:280px}
+ .market-toolbar{align-items:stretch}.searchbox{max-width:none}
 }
 </style>
 </head>
 
 <body>
-<div class="background">
- <div class="lightning"></div>
- <div class="skyline"><div class="buildings"></div></div>
- <div class="city-glow"></div>
- <div class="batman">
-  <div class="bat-cape"></div>
-  <div class="bat-body"></div>
-  <div class="bat-head"></div>
- </div>
+<div id="scene">
+ <div class="city"></div><div class="moon"></div><div class="skyline"></div>
+ <div class="signal"></div><div class="lightning"></div>
+ <div class="rain" id="rain"></div><div class="particles" id="particles"></div>
 </div>
-<canvas id="rain"></canvas>
 
+<div class="wrap">
 <header>
- <a href="#" class="logo">GOTHAM<span> X</span></a>
- <nav>
-  <a href="#overview">OVERVIEW</a>
-  <a href="#chart-section">CHARTS</a>
-  <a href="#markets">MARKETS</a>
- </nav>
+ <div class="brand">
+  <div class="logo">G</div>
+  <div><h1>GOTHAM<span> X</span></h1><small>CRYPTO INTELLIGENCE</small></div>
+ </div>
  <div class="header-right">
-  <span id="connection" class="connection">CONNECTING</span>
-  <button id="theme" class="theme-btn" aria-label="Toggle theme">☀</button>
+  <div class="live-pill"><span class="live-dot"></span>LIVE MARKET</div>
+  <button class="soft-btn" id="themeBtn" title="Switch theme">☼ LIGHT</button>
  </div>
 </header>
 
-<main>
 <section class="hero">
- <div class="hero-content">
-  <div class="eyebrow">THE DARK SIDE OF FINANCE</div>
-  <h1>WATCH THE<br><span>MARKET.</span></h1>
-  <p>Enter Gotham's crypto terminal. Track live cryptocurrency prices, explore interactive charts and monitor market movements in real time.</p>
+ <div>
+  <div class="eyebrow">/// THE DARK SIDE OF THE MARKET</div>
+  <h2>WELCOME TO<br><span class="gradient-text">GOTHAM MARKET.</span></h2>
+  <p>Watch the crypto market from the shadows. Real-time prices, market movements and interactive charts — all in one command center.</p>
   <div class="hero-actions">
-   <a class="primary-btn" href="#markets">EXPLORE MARKETS ↗</a>
-   <a class="secondary-btn" href="#chart-section">OPEN TERMINAL</a>
+   <button class="primary-btn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">EXPLORE MARKET ↘</button>
+   <button class="secondary-btn" onclick="document.getElementById('chartSection').scrollIntoView({behavior:'smooth'})">VIEW LIVE CHART</button>
   </div>
+ </div>
+ <div class="hero-visual">
+  <div class="orbit"></div><div class="bat-emblem"></div>
+  <div class="orbit-label">THE CITY NEVER SLEEPS</div>
  </div>
 </section>
 
-<div class="section-title" id="overview">
- <h2>MARKET OVERVIEW</h2>
- <span class="muted" id="updated">Awaiting live data...</span>
+<div class="ticker"><div class="ticker-track" id="tickerTrack">
+ <span class="ticker-item">GOTHAM MARKET <b>INITIALIZING...</b></span>
+</div></div>
+
+<div class="section-head">
+ <div><h3>MARKET OVERVIEW</h3><p>Live market indicators from Binance spot markets</p></div>
+ <div class="status"><i></i><span id="connectionText">Connecting...</span></div>
 </div>
 
-<section class="stats">
+<section class="grid">
  <div class="card">
-  <div class="stat-label">TRACKED USDT PAIRS</div>
-  <div class="stat-value" id="pairCount">--</div>
-  <div class="stat-note">Available spot markets</div>
+  <div class="card-label">Bitcoin / USDT</div>
+  <div class="card-value" id="btcPrice">--</div>
+  <div class="card-foot"><span>BTC</span><span id="btcChange">--</span></div>
+  <div class="mini-line"><i></i></div>
  </div>
  <div class="card">
-  <div class="stat-label">BITCOIN PRICE</div>
-  <div class="stat-value" id="btcPrice">--</div>
-  <div class="stat-note" id="btcChange">Loading...</div>
+  <div class="card-label">Ethereum / USDT</div>
+  <div class="card-value" id="ethPrice">--</div>
+  <div class="card-foot"><span>ETH</span><span id="ethChange">--</span></div>
+  <div class="mini-line"><i style="width:58%"></i></div>
  </div>
  <div class="card">
-  <div class="stat-label">ETHEREUM PRICE</div>
-  <div class="stat-value" id="ethPrice">--</div>
-  <div class="stat-note" id="ethChange">Loading...</div>
+  <div class="card-label">Top 24H Gainer</div>
+  <div class="card-value" id="topGainer">--</div>
+  <div class="card-foot"><span id="topGainerSymbol">Scanning market</span><span id="topGainerChange" class="up">--</span></div>
+  <div class="mini-line"><i style="width:88%"></i></div>
  </div>
  <div class="card">
-  <div class="stat-label">MARKET CONNECTION</div>
-  <div class="stat-value" id="marketStatus">--</div>
-  <div class="stat-note">Binance public feed</div>
+  <div class="card-label">Top 24H Loser</div>
+  <div class="card-value" id="topLoser">--</div>
+  <div class="card-foot"><span id="topLoserSymbol">Scanning market</span><span id="topLoserChange" class="down">--</span></div>
+  <div class="mini-line"><i style="width:35%;background:linear-gradient(90deg,var(--red),var(--pink))"></i></div>
  </div>
 </section>
 
-<section id="chart-section">
- <div class="section-title">
-  <h2>GOTHAM MARKET TERMINAL</h2>
-  <span class="muted">LIVE EXCHANGE CHARTS</span>
- </div>
- <div class="market-layout">
-  <div class="card chart-card">
-   <div class="chart-head">
-    <div>
-     <div class="coin-name" id="selectedName">BTC / USDT</div>
-     <div class="coin-price" id="selectedPrice">Loading...</div>
-     <div class="change" id="selectedChange">--</div>
-    </div>
-    <div class="timeframes">
-     <button class="time-btn" data-time="1m">1M</button>
-     <button class="time-btn" data-time="5m">5M</button>
-     <button class="time-btn active" data-time="1h">1H</button>
-     <button class="time-btn" data-time="4h">4H</button>
-     <button class="time-btn" data-time="1d">1D</button>
-     <button class="time-btn" data-time="1w">1W</button>
-    </div>
+<section class="dashboard" id="chartSection">
+ <div class="panel">
+  <div class="panel-title">
+   <div><h3 id="chartHeading">BITCOIN / USDT</h3><span id="chartSub">Candlestick price chart</span></div>
+   <div class="chart-tools">
+    <button data-time="1m">1M</button><button data-time="5m">5M</button>
+    <button data-time="15m">15M</button><button data-time="1h" class="active">1H</button>
+    <button data-time="4h">4H</button><button data-time="1d">1D</button>
    </div>
-   <div id="chart"><div class="loader">Loading chart...</div></div>
   </div>
-
-  <div class="market-side">
-   <div class="card">
-    <div class="stat-label">ASSET INTELLIGENCE</div>
-    <div style="font-size:19px;font-weight:800;margin:13px 0" id="sideName">Bitcoin</div>
-    <div class="side-row"><span>24H HIGH</span><span class="value" id="high">--</span></div>
-    <div class="side-row"><span>24H LOW</span><span class="value" id="low">--</span></div>
-    <div class="side-row"><span>24H VOLUME</span><span class="value" id="volume">--</span></div>
-    <div class="side-row"><span>24H CHANGE</span><span class="value" id="sideChange">--</span></div>
-    <div class="side-row"><span>LAST PRICE</span><span class="value" id="sidePrice">--</span></div>
-   </div>
-   <div class="card">
-    <div class="stat-label">GOTHAM INTEL</div>
-    <p class="muted" style="line-height:1.9">
-     Live exchange prices and historical candles are supplied by Binance.
-     This terminal provides market information only and does not execute trades.
-    </p>
-   </div>
+  <div id="chart"><div class="chart-placeholder">Loading market chart...</div></div>
+ </div>
+ <div class="side-stack">
+  <div class="panel">
+   <div class="panel-title"><h3>TOP GAINERS</h3><span>24 HOURS</span></div>
+   <div id="gainers"><div class="loading">Loading market data...</div></div>
+  </div>
+  <div class="panel">
+   <div class="panel-title"><h3>TOP LOSERS</h3><span>24 HOURS</span></div>
+   <div id="losers"><div class="loading">Loading market data...</div></div>
   </div>
  </div>
 </section>
 
-<section id="markets">
- <div class="section-title">
-  <h2>CRYPTO MARKET EXPLORER</h2>
-  <span class="muted" id="coinTotal">Loading markets...</span>
+<section class="panel market-panel" id="market">
+ <div class="panel-title">
+  <div><h3>GOTHAM CRYPTO EXCHANGE</h3><span>Binance USDT spot pairs · Live prices</span></div>
+  <div class="status"><i></i>LIVE DATA</div>
  </div>
- <div class="card">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
-   <input id="search" class="searchbar" placeholder="Search Bitcoin, ETH, SOL...">
-   <div class="filters">
-    <button class="filter-btn active" data-filter="all">ALL</button>
-    <button class="filter-btn" data-filter="gainers">GAINERS</button>
-    <button class="filter-btn" data-filter="losers">LOSERS</button>
-    <button class="filter-btn" data-filter="favorites">★ WATCHLIST</button>
-   </div>
+ <div class="market-toolbar">
+  <div class="searchbox"><input id="search" type="text" placeholder="Search coin or symbol..."></div>
+  <div class="filters">
+   <button class="filter-btn active" data-filter="all">ALL</button>
+   <button class="filter-btn" data-filter="gainers">GAINERS</button>
+   <button class="filter-btn" data-filter="losers">LOSERS</button>
+   <button class="filter-btn" data-filter="watchlist">WATCHLIST ★</button>
   </div>
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th>#</th><th>ASSET</th><th>PRICE (USDT)</th>
-      <th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th>
-      <th>24H VOLUME</th><th>★</th>
-     </tr>
-    </thead>
-    <tbody id="coinTable">
-     <tr><td colspan="8" class="loader">Connecting to the market...</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <p class="muted">Showing up to 100 markets, ranked by 24-hour USDT trading volume.</p>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead><tr>
+    <th>ASSET</th><th>PRICE (USDT)</th><th>24H CHANGE</th>
+    <th>24H HIGH</th><th>24H LOW</th><th>24H VOLUME</th>
+   </tr></thead>
+   <tbody id="marketRows"><tr><td colspan="6" class="loading">Connecting to Binance market...</td></tr></tbody>
+  </table>
+ </div>
+ <div class="card-foot" style="margin-top:15px">
+  <span id="marketCount">Loading assets...</span>
+  <span>Prices update automatically</span>
  </div>
 </section>
-</main>
 
 <footer>
- GOTHAM X · CRYPTO INTELLIGENCE<br><br>
- MARKET DATA BY BINANCE · NOT FINANCIAL ADVICE
+ <strong>GOTHAM X</strong><br>
+ THE CITY NEVER SLEEPS. NEITHER DOES THE MARKET.<br>
+ Data provided by Binance public market APIs. Not financial advice.
 </footer>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-"use strict";
+const API = "https://data-api.binance.vision";
+const WS = "wss://data-stream.binance.vision/ws/!ticker@arr";
 
-const API="https://data-api.binance.vision";
-const WS="wss://data-stream.binance.vision/ws/!ticker@arr";
+const $ = id => document.getElementById(id);
+let marketData = [];
+let chart = null, candleSeries = null, socket = null;
+let selectedSymbol = "BTCUSDT";
+let selectedInterval = "1h";
+let currentFilter = "all";
+let watchlist = JSON.parse(localStorage.getItem("gotham-watchlist") || '["BTCUSDT","ETHUSDT"]');
+let exchangeSymbols = new Set();
 
-const $=id=>document.getElementById(id);
-
-let coins=[];
-let selected="BTCUSDT";
-let interval="1h";
-let filter="all";
-let chart=null;
-let candleSeries=null;
-let socket=null;
-let reconnectTimer=null;
-let chartRequest=0;
-
-let favorites=new Set();
-try{
- favorites=new Set(JSON.parse(localStorage.getItem("gx-favorites")||"[]"));
-}catch(e){}
-
-const names={
- BTCUSDT:"Bitcoin",ETHUSDT:"Ethereum",BNBUSDT:"BNB",
- SOLUSDT:"Solana",XRPUSDT:"XRP",ADAUSDT:"Cardano",
- DOGEUSDT:"Dogecoin",TRXUSDT:"TRON",LINKUSDT:"Chainlink",
- AVAXUSDT:"Avalanche",DOTUSDT:"Polkadot",
- LTCUSDT:"Litecoin",BCHUSDT:"Bitcoin Cash",
- UNIUSDT:"Uniswap",ATOMUSDT:"Cosmos"
+const fmt = n => {
+ const x = Number(n);
+ if (!Number.isFinite(x)) return "--";
+ if (x >= 1000) return x.toLocaleString("en-US",{maximumFractionDigits:2});
+ if (x >= 1) return x.toLocaleString("en-US",{maximumFractionDigits:4});
+ return x.toLocaleString("en-US",{maximumFractionDigits:8});
 };
+const money = n => "$" + fmt(n);
+const pct = n => (Number(n)>=0?"+":"") + Number(n).toFixed(2) + "%";
+const safe = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function nameOf(s){return names[s]||s.replace("USDT","")}
-function getCoin(s){return coins.find(c=>c.symbol===s)}
-
-function money(n){
- n=Number(n);
- if(!Number.isFinite(n))return "--";
- return "$"+n.toLocaleString("en-US",{
-  minimumFractionDigits:n<1?4:2,
-  maximumFractionDigits:n<1?8:2
- });
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),2300);
 }
-function compact(n){
- return Number(n).toLocaleString("en-US",{
-  notation:"compact",maximumFractionDigits:2
- });
+function iconFor(symbol){
+ const base=symbol.replace("USDT","");
+ const icons={BTC:"₿",ETH:"◆",BNB:"◆",SOL:"◎",XRP:"X",DOGE:"Ð",ADA:"₳",TRX:"T",TON:"◉",LTC:"Ł",AVAX:"▲",DOT:"●",LINK:"⬡"};
+ return icons[base] || base.slice(0,1);
 }
-function pct(n){return Number(n).toFixed(2)+"%"}
+function setChange(el,value){
+ el.textContent=pct(value);
+ el.className=Number(value)>=0?"up":"down";
+}
+function getCoin(symbol){return marketData.find(c=>c.symbol===symbol)}
+function saveWatchlist(){localStorage.setItem("gotham-watchlist",JSON.stringify(watchlist))}
 
-async function loadMarkets(){
+async function loadExchangeInfo(){
  try{
-  const [a,b]=await Promise.all([
-   fetch(API+"/api/v3/exchangeInfo"),
-   fetch(API+"/api/v3/ticker/24hr")
-  ]);
-  if(!a.ok||!b.ok)throw Error("Market request failed");
-  const info=await a.json();
-  const tickers=await b.json();
+  const r=await fetch(API+"/api/v3/exchangeInfo");
+  if(!r.ok)throw new Error("Exchange info unavailable");
+  const data=await r.json();
+  exchangeSymbols=new Set(data.symbols.filter(s=>s.status==="TRADING" && s.quoteAsset==="USDT" && s.isSpotTradingAllowed!==false).map(s=>s.symbol));
+ }catch(e){console.warn(e)}
+}
 
-  const allowed=new Set(info.symbols.filter(s=>
-   s.status==="TRADING"&&s.quoteAsset==="USDT"&&s.isSpotTradingAllowed
-  ).map(s=>s.symbol));
-
-  coins=tickers.filter(t=>allowed.has(t.symbol)).map(t=>({
-   symbol:t.symbol,price:+t.lastPrice,change:+t.priceChangePercent,
-   high:+t.highPrice,low:+t.lowPrice,volume:+t.quoteVolume
-  })).filter(c=>Number.isFinite(c.price)).sort((a,b)=>b.volume-a.volume);
-
-  $("pairCount").textContent=coins.length.toLocaleString();
-  updateOverview();
-  renderTable();
-  updateSelected();
-  $("updated").textContent="Updated "+new Date().toLocaleTimeString();
-  connectSocket();
-  await loadChart();
+async function loadMarket(){
+ try{
+  const r=await fetch(API+"/api/v3/ticker/24hr");
+  if(!r.ok)throw new Error("Binance market request failed");
+  const data=await r.json();
+  marketData=data.filter(c=>c.symbol.endsWith("USDT") && (!exchangeSymbols.size || exchangeSymbols.has(c.symbol)))
+   .map(c=>({
+    symbol:c.symbol,price:Number(c.lastPrice),change:Number(c.priceChangePercent),
+    high:Number(c.highPrice),low:Number(c.lowPrice),volume:Number(c.quoteVolume)
+   }));
+  updateDashboard();
+  renderMarket();
+  renderTicker();
+  $("connectionText").textContent="Binance connected";
  }catch(e){
+  $("connectionText").textContent="Connection issue";
+  $("marketRows").innerHTML='<tr><td colspan="6" class="loading">Could not load Binance data. Check your internet connection and refresh.</td></tr>';
   console.error(e);
-  $("connection").textContent="API ERROR";
-  $("marketStatus").textContent="OFFLINE";
-  $("coinTable").innerHTML=
-   '<tr><td colspan="8" class="loader">Market data unavailable. Check your connection and refresh.</td></tr>';
  }
 }
 
-function updateOverview(){
+function updateDashboard(){
  const btc=getCoin("BTCUSDT"),eth=getCoin("ETHUSDT");
- if(btc){
-  $("btcPrice").textContent=money(btc.price);
-  $("btcChange").textContent=pct(btc.change);
-  $("btcChange").className="stat-note "+(btc.change>=0?"green":"red");
+ if(btc){$("btcPrice").textContent=money(btc.price);setChange($("btcChange"),btc.change)}
+ if(eth){$("ethPrice").textContent=money(eth.price);setChange($("ethChange"),eth.change)}
+ const sorted=[...marketData].filter(c=>c.price>0).sort((a,b)=>b.change-a.change);
+ if(sorted.length){
+  const g=sorted[0],l=sorted[sorted.length-1];
+  $("topGainer").textContent=pct(g.change);
+  $("topGainerSymbol").textContent=g.symbol.replace("USDT","");
+  setChange($("topGainerChange"),g.change);
+  $("topLoser").textContent=pct(l.change);
+  $("topLoserSymbol").textContent=l.symbol.replace("USDT","");
+  setChange($("topLoserChange"),l.change);
  }
- if(eth){
-  $("ethPrice").textContent=money(eth.price);
-  $("ethChange").textContent=pct(eth.change);
-  $("ethChange").className="stat-note "+(eth.change>=0?"green":"red");
- }
+ renderHighlights("gainers",sorted.slice(0,5));
+ renderHighlights("losers",sorted.slice(-5).reverse());
 }
-
-function renderTable(){
- const query=$("search").value.toLowerCase();
- let list=coins.filter(c=>
-  c.symbol.toLowerCase().includes(query)||
-  nameOf(c.symbol).toLowerCase().includes(query)
- );
-
- if(filter==="gainers")list=list.filter(c=>c.change>0).sort((a,b)=>b.change-a.change);
- if(filter==="losers")list=list.filter(c=>c.change<0).sort((a,b)=>a.change-b.change);
- if(filter==="favorites")list=list.filter(c=>favorites.has(c.symbol));
-
- list=list.slice(0,100);
- $("coinTotal").textContent=list.length+" markets displayed";
-
- if(!list.length){
-  $("coinTable").innerHTML='<tr><td colspan="8" class="loader">No matching markets.</td></tr>';
-  return;
- }
-
- $("coinTable").innerHTML=list.map((c,i)=>`
- <tr data-symbol="${c.symbol}">
-  <td>${i+1}</td>
-  <td><div class="coin-cell">
-   <div class="coin-icon">${c.symbol.replace("USDT","").slice(0,1)}</div>
-   <div>
-    <div class="coin-symbol">${c.symbol.replace("USDT","")}</div>
-    <div class="coin-full">${nameOf(c.symbol)}</div>
+function renderHighlights(id,coins){
+ $(id).innerHTML=coins.map(c=>`
+  <div class="coin-highlight">
+   <div class="coin-left"><div class="coin-icon">${safe(iconFor(c.symbol))}</div>
+    <div><div class="coin-name">${safe(c.symbol.replace("USDT",""))}</div><div class="coin-symbol">${safe(c.symbol)}</div></div>
    </div>
-  </div></td>
-  <td>${money(c.price)}</td>
-  <td class="${c.change>=0?"green":"red"}">${c.change>=0?"+":""}${pct(c.change)}</td>
-  <td>${money(c.high)}</td>
-  <td>${money(c.low)}</td>
-  <td>$${compact(c.volume)}</td>
-  <td><span class="star ${favorites.has(c.symbol)?"saved":""}" data-star="${c.symbol}">${favorites.has(c.symbol)?"★":"☆"}</span></td>
- </tr>`).join("");
+   <div class="coin-right">${money(c.price)}<small class="${c.change>=0?"up":"down"}">${pct(c.change)}</small></div>
+  </div>`).join("");
 }
 
-function updateSelected(){
- const c=getCoin(selected);
+function renderTicker(){
+ const movers=[...marketData].sort((a,b)=>b.volume-a.volume).slice(0,20);
+ if(!movers.length)return;
+ const items=[...movers,...movers].map(c=>`
+  <span class="ticker-item"><b>${safe(c.symbol.replace("USDT",""))}</b>
+  ${money(c.price)} <span class="${c.change>=0?"up":"down"}">${pct(c.change)}</span></span>`).join("");
+ $("tickerTrack").innerHTML=items;
+}
+
+function renderMarket(){
+ const query=$("search").value.trim().toUpperCase();
+ let rows=[...marketData].filter(c=>c.symbol.includes(query));
+ if(currentFilter==="gainers")rows=rows.filter(c=>c.change>0).sort((a,b)=>b.change-a.change);
+ else if(currentFilter==="losers")rows=rows.filter(c=>c.change<0).sort((a,b)=>a.change-b.change);
+ else if(currentFilter==="watchlist")rows=rows.filter(c=>watchlist.includes(c.symbol));
+ else rows.sort((a,b)=>b.volume-a.volume);
+ rows=rows.slice(0,100);
+ $("marketCount").textContent=`Showing ${rows.length} assets · Top 100 by volume`;
+ if(!rows.length){
+  $("marketRows").innerHTML='<tr><td colspan="6" class="loading">No matching coins found.</td></tr>';return;
+ }
+ $("marketRows").innerHTML=rows.map((c,i)=>`
+  <tr>
+   <td><div class="asset">
+    <button class="star ${watchlist.includes(c.symbol)?"active":""}" data-star="${c.symbol}" title="Add to watchlist">${watchlist.includes(c.symbol)?"★":"☆"}</button>
+    <div class="coin-icon">${safe(iconFor(c.symbol))}</div>
+    <div>${safe(c.symbol.replace("USDT",""))}<small>${safe(c.symbol)}</small></div>
+   </div></td>
+   <td class="table-price">${money(c.price)}</td>
+   <td class="change ${c.change>=0?"up":"down"}">${pct(c.change)}</td>
+   <td>${money(c.high)}</td><td>${money(c.low)}</td><td>${money(c.volume)}</td>
+  </tr>`).join("");
+}
+
+function updateSingleTicker(t){
+ const c=getCoin(t.s);
  if(!c)return;
-
- $("selectedName").textContent=selected.replace("USDT","")+" / USDT";
- $("selectedPrice").textContent=money(c.price);
- $("selectedChange").textContent=(c.change>=0?"+":"")+pct(c.change)+" · 24H";
- $("selectedChange").className="change "+(c.change>=0?"green":"red");
- $("sideName").textContent=nameOf(selected);
- $("high").textContent=money(c.high);
- $("low").textContent=money(c.low);
- $("volume").textContent="$"+compact(c.volume);
- $("sideChange").textContent=pct(c.change);
- $("sideChange").className="value "+(c.change>=0?"green":"red");
- $("sidePrice").textContent=money(c.price);
+ c.price=Number(t.c);c.change=Number(t.P);
+ c.high=Number(t.h);c.low=Number(t.l);c.volume=Number(t.q);
+ if(t.s==="BTCUSDT"){$("btcPrice").textContent=money(c.price);setChange($("btcChange"),c.change)}
+ if(t.s==="ETHUSDT"){$("ethPrice").textContent=money(c.price);setChange($("ethChange"),c.change)}
 }
-
 function connectSocket(){
- if(socket){
-  socket.onclose=null;
-  socket.close();
- }
- clearTimeout(reconnectTimer);
-
- socket=new WebSocket(WS);
-
- socket.onopen=()=>{
-  $("connection").textContent="● LIVE";
-  $("marketStatus").textContent="LIVE";
- };
-
- socket.onmessage=e=>{
-  try{
-   const updates=JSON.parse(e.data);
-   updates.forEach(t=>{
-    const c=getCoin(t.s);
-    if(!c)return;
-    c.price=+t.c;
-    c.change=+t.P;
-    c.high=+t.h;
-    c.low=+t.l;
-    c.volume=+t.q;
-   });
-   updateOverview();
-   updateSelected();
-   renderTable();
-   $("updated").textContent="Live · "+new Date().toLocaleTimeString();
-  }catch(err){console.error(err)}
- };
-
- socket.onclose=()=>{
-  $("connection").textContent="RECONNECTING";
-  $("marketStatus").textContent="RECONNECTING";
-  reconnectTimer=setTimeout(connectSocket,5000);
- };
- socket.onerror=()=>socket.close();
-}
-
-function chartOptions(){
- const light=document.body.classList.contains("light");
- return {
-  width:$("chart").clientWidth,
-  height:$("chart").clientHeight,
-  layout:{
-   background:{color:"transparent"},
-   textColor:light?"#626681":"#aeb5d0"
-  },
-  grid:{
-   vertLines:{color:light?"#e6e8f4":"#242943"},
-   horzLines:{color:light?"#e6e8f4":"#242943"}
-  },
-  rightPriceScale:{borderColor:light?"#d9dced":"#303451"},
-  timeScale:{borderColor:light?"#d9dced":"#303451",timeVisible:true},
-  crosshair:{mode:LightweightCharts.CrosshairMode.Normal}
- };
-}
-
-function initChart(){
- if(!window.LightweightCharts){
-  $("chart").innerHTML='<div class="loader">Chart library unavailable. Check your internet.</div>';
-  return false;
- }
- $("chart").innerHTML="";
- chart=LightweightCharts.createChart($("chart"),chartOptions());
- candleSeries=chart.addCandlestickSeries({
-  upColor:"#00e6a0",downColor:"#ff5576",
-  borderUpColor:"#00e6a0",borderDownColor:"#ff5576",
-  wickUpColor:"#00e6a0",wickDownColor:"#ff5576"
- });
-
- const observer=new ResizeObserver(()=>{
-  if(chart)chart.applyOptions({width:$("chart").clientWidth});
- });
- observer.observe($("chart"));
- return true;
+ try{
+  if(socket)socket.close();
+  socket=new WebSocket(WS);
+  socket.onopen=()=>$("connectionText").textContent="Live stream active";
+  socket.onmessage=e=>{
+   const arr=JSON.parse(e.data);
+   if(!Array.isArray(arr))return;
+   arr.forEach(updateSingleTicker);
+   renderMarket();
+   updateDashboard();
+  };
+  socket.onclose=()=>{$("connectionText").textContent="Reconnecting...";setTimeout(connectSocket,5000)};
+  socket.onerror=()=>socket.close();
+ }catch(e){console.warn(e)}
 }
 
 async function loadChart(){
- const request=++chartRequest;
- if(!chart&&!initChart())return;
-
- $("chart").style.opacity=".5";
+ const target=$("chart");
+ target.innerHTML="";
+ if(!window.LightweightCharts){
+  target.innerHTML='<div class="chart-placeholder">Chart library could not load. Check your internet connection.</div>';return;
+ }
  try{
-  const url=API+"/api/v3/klines?symbol="+encodeURIComponent(selected)+
-   "&interval="+encodeURIComponent(interval)+"&limit=150";
-  const res=await fetch(url);
-  if(!res.ok)throw Error("Candle request failed");
-  const data=await res.json();
-  if(request!==chartRequest)return;
-
-  const candles=data.map(k=>({
-   time:k[0]/1000,open:+k[1],high:+k[2],low:+k[3],close:+k[4]
-  }));
-  candleSeries.setData(candles);
+  if(chart){chart.remove();chart=null}
+  chart=LightweightCharts.createChart(target,{
+   width:target.clientWidth,height:target.clientHeight,
+   layout:{background:{color:"transparent"},textColor:getComputedStyle(document.body).getPropertyValue("--muted").trim()},
+   grid:{vertLines:{color:"rgba(130,150,190,.08)"},horzLines:{color:"rgba(130,150,190,.08)"}},
+   rightPriceScale:{borderColor:"rgba(130,150,190,.18)"},
+   timeScale:{borderColor:"rgba(130,150,190,.18)",timeVisible:true},
+   crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
+   handleScroll:true,handleScale:true
+  });
+  candleSeries=chart.addCandlestickSeries({
+   upColor:"#00d99a",downColor:"#ff5577",
+   borderUpColor:"#00d99a",borderDownColor:"#ff5577",
+   wickUpColor:"#00d99a",wickDownColor:"#ff5577"
+  });
+  const url=API+`/api/v3/klines?symbol=${selectedSymbol}&interval=${selectedInterval}&limit=180`;
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("Chart data unavailable");
+  const data=await r.json();
+  candleSeries.setData(data.map(k=>({
+   time:Math.floor(k[0]/1000),open:Number(k[1]),high:Number(k[2]),
+   low:Number(k[3]),close:Number(k[4])
+  })));
   chart.timeScale().fitContent();
+  $("chartHeading").textContent=selectedSymbol.replace("USDT","")+" / USDT";
+  $("chartSub").textContent="Candlestick chart · "+selectedInterval;
+  const observer=new ResizeObserver(()=>{
+   if(chart)chart.applyOptions({width:target.clientWidth,height:target.clientHeight});
+  });
+  observer.observe(target);
  }catch(e){
-  if(request!==chartRequest)return;
+  target.innerHTML='<div class="chart-placeholder">Chart data unavailable. Try another interval or refresh.</div>';
   console.error(e);
-  $("chart").innerHTML='<div class="loader">Chart unavailable. Try another timeframe or coin.</div>';
-  chart=null;candleSeries=null;
  }
- $("chart").style.opacity="1";
 }
 
-$("coinTable").addEventListener("click",e=>{
+document.querySelectorAll("[data-time]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-time]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");selectedInterval=btn.dataset.time;loadChart();
+ });
+});
+document.querySelectorAll("[data-filter]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");currentFilter=btn.dataset.filter;renderMarket();
+ });
+});
+$("search").addEventListener("input",renderMarket);
+$("marketRows").addEventListener("click",e=>{
  const star=e.target.closest("[data-star]");
- if(star){
-  const s=star.dataset.star;
-  if(favorites.has(s))favorites.delete(s);
-  else favorites.add(s);
-  localStorage.setItem("gx-favorites",JSON.stringify([...favorites]));
-  renderTable();
-  return;
- }
-
- const row=e.target.closest("tr[data-symbol]");
- if(row){
-  selected=row.dataset.symbol;
-  updateSelected();
-  loadChart();
-  $("chart-section").scrollIntoView({behavior:"smooth"});
+ if(!star)return;
+ const symbol=star.dataset.star;
+ watchlist=watchlist.includes(symbol)?watchlist.filter(s=>s!==symbol):[...watchlist,symbol];
+ saveWatchlist();renderMarket();toast(watchlist.includes(symbol)?"Added to watchlist":"Removed from watchlist");
+});
+$("marketRows").addEventListener("dblclick",e=>{
+ const row=e.target.closest("tr");if(!row)return;
+ const asset=row.querySelector(".asset div:last-child");
+ if(!asset)return;
+ const symbol=asset.querySelector("small")?.textContent;
+ if(symbol&&symbol.endsWith("USDT")){
+  selectedSymbol=symbol;loadChart();
+  $("chartSection").scrollIntoView({behavior:"smooth"});
  }
 });
-
-$("search").addEventListener("input",renderTable);
-
-document.querySelectorAll("[data-filter]").forEach(b=>{
- b.addEventListener("click",()=>{
-  filter=b.dataset.filter;
-  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  renderTable();
- });
+$("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ localStorage.setItem("gotham-theme",light?"light":"dark");
+ $("themeBtn").textContent=light?"☾ DARK":"☼ LIGHT";
+ if(chart)chart.applyOptions({layout:{textColor:getComputedStyle(document.body).getPropertyValue("--muted").trim()}});
 });
-
-document.querySelectorAll("[data-time]").forEach(b=>{
- b.addEventListener("click",()=>{
-  interval=b.dataset.time;
-  document.querySelectorAll("[data-time]").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  loadChart();
- });
-});
-
-function applyTheme(light){
- document.body.classList.toggle("light",light);
- $("theme").textContent=light?"☾":"☀";
- if(chart)chart.applyOptions(chartOptions());
- localStorage.setItem("gx-theme",light?"light":"dark");
+if(localStorage.getItem("gotham-theme")==="light"){
+ document.body.classList.add("light");$("themeBtn").textContent="☾ DARK";
 }
-applyTheme(localStorage.getItem("gx-theme")==="light");
-$("theme").addEventListener("click",()=>{
- applyTheme(!document.body.classList.contains("light"));
-});
 
-// Animated Gotham rain
-const canvas=$("rain");
-const ctx=canvas.getContext("2d");
-let drops=[];
-
-function resizeRain(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
- drops=Array.from({length:Math.min(300,Math.floor(innerWidth/3))},()=>({
-  x:Math.random()*canvas.width,
-  y:Math.random()*canvas.height,
-  length:Math.random()*17+8,
-  speed:Math.random()*7+5
- }));
-}
-function drawRain(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.strokeStyle="rgba(145,185,230,.35)";
- ctx.lineWidth=1;
- ctx.beginPath();
- for(const d of drops){
-  ctx.moveTo(d.x,d.y);
-  ctx.lineTo(d.x-2,d.y+d.length);
-  d.y+=d.speed;
-  d.x-=1.2;
-  if(d.y>canvas.height){
-   d.y=-20;d.x=Math.random()*canvas.width;
-  }
+function createAtmosphere(){
+ const rain=$("rain"),particles=$("particles");
+ for(let i=0;i<95;i++){
+  const d=document.createElement("span");
+  d.style.left=Math.random()*100+"%";d.style.animationDuration=(.65+Math.random()*1.2)+"s";
+  d.style.animationDelay=(-Math.random()*3)+"s";d.style.opacity=(.15+Math.random()*.5);
+  rain.appendChild(d);
  }
- ctx.stroke();
- requestAnimationFrame(drawRain);
+ for(let i=0;i<28;i++){
+  const p=document.createElement("i");
+  p.style.left=Math.random()*100+"%";p.style.top=(25+Math.random()*90)+"%";
+  p.style.animationDuration=(9+Math.random()*15)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";
+  particles.appendChild(p);
+ }
 }
-addEventListener("resize",resizeRain);
-resizeRain();
-drawRain();
 
-loadMarkets();
+async function start(){
+ createAtmosphere();
+ await loadExchangeInfo();
+ await loadMarket();
+ connectSocket();
+ await loadChart();
+ setInterval(loadMarket,60000);
+}
+start();
 </script>
 </body>
 </html>
